@@ -62,6 +62,9 @@ export function CategoryCard({ category }: { category: Category }) {
 }
 
 export function ProductCard({ product }: { product: Product }) {
+  const brandLabel = product.brand ?? product.source.vendor;
+  const showBrandLabel = !/^(?:Dani|Iqraa?)\s+Trading$/i.test(brandLabel.trim());
+
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card">
       <Link
@@ -79,9 +82,9 @@ export function ProductCard({ product }: { product: Product }) {
         />
       </Link>
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-xs font-bold uppercase text-primary-light">
-          {product.brand ?? product.source.vendor}
-        </p>
+        {showBrandLabel && (
+          <p className="text-xs font-bold uppercase text-primary-light">{brandLabel}</p>
+        )}
         <h3 className="mt-2 font-bold text-primary">
           <Link
             to="/products/$category/$product"
