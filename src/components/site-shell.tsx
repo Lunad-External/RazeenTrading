@@ -1,25 +1,33 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, Phone, Search, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
 const nav = [
+  { to: "/" as const, label: "Home" },
   { to: "/products" as const, label: "Products" },
   { to: "/brands" as const, label: "Brands" },
   { to: "/about" as const, label: "About" },
   { to: "/contact" as const, label: "Contact" },
 ];
 
-export function BrandMark() {
+export function BrandMark({ inverse = false }: { inverse?: boolean }) {
   return (
-    <Link to="/" aria-label="Razeen home" className="flex shrink-0 items-center">
+    <Link to="/" aria-label="Razeen home" className="flex shrink-0 items-center gap-2.5">
       <img
-        src={`${import.meta.env.BASE_URL}razeenlogo.jpg`}
-        alt="Razeen Building Materials Trading LLC"
-        width={320}
-        height={100}
-        className="h-20 w-auto object-contain"
+        src={`${import.meta.env.BASE_URL}rbmlogo.png`}
+        alt=""
+        aria-hidden="true"
+        width={64}
+        height={64}
+        className="size-20 object-contain mix-blend-multiply transition group-hover:mix-blend-normal"
       />
+      <span className={`grid leading-none ${inverse ? "text-primary-foreground" : "text-primary"}`}>
+        <strong className="text-xl font-extrabold tracking-widest sm:text-5xl">RAZEEN</strong>
+        <span className="whitespace-nowrap text-[0.55rem] font-bold tracking-wider sm:text-[0.75rem] uppercase">
+          Building Materials Trading LLC
+        </span>
+      </span>
     </Link>
   );
 }
@@ -120,19 +128,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="site-container py-14">
           <div className="grid gap-10 border-b border-primary-foreground/20 pb-10 md:grid-cols-4">
             <div className="md:col-span-2">
-              <img
-                src={`${import.meta.env.BASE_URL}razeenlogo.jpg`}
-                alt="Razeen Building Materials Trading LLC"
-                width={320}
-                height={100}
-                className="h-26 w-auto rounded bg-white object-contain"
-              />
+              <BrandMark inverse />
               <p className="mt-4 max-w-md text-sm leading-6 text-primary-foreground/75">
                 Building materials, tools and supply solutions for construction, repair and
                 maintenance across the UAE.
               </p>
               <div className="mt-4 grid gap-2 text-sm text-primary-foreground/75">
-                <span>Umm Ramool, Rashidiya, Dubai, UAE</span>
+                <span>Main branch: Umm Ramool, Rashidiya, Dubai, UAE</span>
+                <span>Second branch: Al Qusais Industrial Area 4, Dubai</span>
                 <span>PO Box 76806</span>
                 <a href="mailto:rbmsale@gmail.com" className="hover:text-primary-foreground">
                   rbmsale@gmail.com
@@ -142,6 +145,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <div>
               <p className="font-bold">Explore</p>
               <div className="mt-4 grid gap-3 text-sm text-primary-foreground/75">
+                <Link to="/">Home</Link>
                 <Link to="/products" search={{ q: "", category: "all", page: 1 }}>
                   Products
                 </Link>

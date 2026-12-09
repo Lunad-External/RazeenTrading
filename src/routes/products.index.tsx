@@ -12,7 +12,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { categories, products } from "@/lib/catalogue";
+import { categories, getCategoryProductSlugs, products } from "@/lib/catalogue";
 
 const PRODUCTS_PER_PAGE = 20;
 
@@ -47,16 +47,17 @@ export const Route = createFileRoute("/products/")({
 function ProductsPage() {
   const { q: query, category, page: requestedPage } = Route.useSearch();
   const navigate = Route.useNavigate();
+  const categorySlugs = useMemo(() => getCategoryProductSlugs(category), [category]);
   const filtered = useMemo(
     () =>
       products.filter(
         (product) =>
-          (category === "all" || product.category === category) &&
+          (category === "all" || categorySlugs.includes(product.category)) &&
           `${product.name} ${product.brand ?? ""} ${product.manufacturer ?? ""} ${product.summary}`
             .toLowerCase()
             .includes(query.toLowerCase()),
       ),
-    [query, category],
+    [query, category, categorySlugs],
   );
   const totalPages = Math.max(1, Math.ceil(filtered.length / PRODUCTS_PER_PAGE));
   const page = Math.min(requestedPage, totalPages);
@@ -98,28 +99,32 @@ function ProductsPage() {
             />
           </div>
           <div className="mt-6 flex gap-2 overflow-x-auto pb-2">
-            {["all", ...categories.map((item) => item.slug)].map((slug) => (
-              <button
-                key={slug}
-                onClick={() => {
-                  navigate({
-                    search: { q: query, category: slug, page: 1 },
-                  });
-                }}
-                className={`min-h-11 shrink-0 rounded-lg border px-4 text-sm font-bold ${category === slug ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}
-              >
-                {slug === "all"
-                  ? "All products"
-                  : categories.find((item) => item.slug === slug)?.name}{" "}
-                <span className="opacity-70">
-                  (
+            {["all", ...categories.filter((item) => !item.parent).map((item) => item.slug)].map(
+              (slug) => (
+                <button
+                  key={slug}
+                  onClick={() => {
+                    navigate({
+                      search: { q: query, category: slug, page: 1 },
+                    });
+                  }}
+                  className={`min-h-11 shrink-0 rounded-lg border px-4 text-sm font-bold ${category === slug ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}
+                >
                   {slug === "all"
-                    ? products.length
-                    : products.filter((product) => product.category === slug).length}
-                  )
-                </span>
-              </button>
-            ))}
+                    ? "All products"
+                    : categories.find((item) => item.slug === slug)?.name}{" "}
+                  <span className="opacity-70">
+                    (
+                    {slug === "all"
+                      ? products.length
+                      : products.filter((product) =>
+                          getCategoryProductSlugs(slug).includes(product.category),
+                        ).length}
+                    )
+                  </span>
+                </button>
+              ),
+            )}
           </div>
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
             {visibleProducts.map((product) => (
@@ -211,9 +216,11 @@ function ProductsPage() {
           )}
           <h2 className="mt-20 text-2xl font-bold text-primary">Browse all categories</h2>
           <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {categories.map((item) => (
-              <CategoryCard key={item.slug} category={item} />
-            ))}
+            {categories
+              .filter((item) => !item.parent)
+              .map((item) => (
+                <CategoryCard key={item.slug} category={item} />
+              ))}
           </div>
         </div>
       </section>

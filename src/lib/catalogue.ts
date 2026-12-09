@@ -10,6 +10,7 @@ export type Category = {
   name: string;
   description: string;
   image: string;
+  parent?: string;
 };
 export type Product = {
   id: string;
@@ -50,10 +51,18 @@ const assetUrl = (assetPath: string) =>
 
 export const categories = sourceCategories.map((category) => ({
   ...category,
-  image: categoryHeroImages[category.image.split("/").pop() ?? ""] ?? category.image,
+  image: categoryHeroImages[category.image.split("/").pop() ?? ""] ?? assetUrl(category.image),
 }));
 
 const categoryImages = new Map(categories.map((category) => [category.slug, category.image]));
+
+export const getCategoryChildren = (slug: string) =>
+  categories.filter((category) => category.parent === slug);
+
+export const getCategoryProductSlugs = (slug: string) => [
+  slug,
+  ...getCategoryChildren(slug).map((category) => category.slug),
+];
 
 function firstText(value: string | string[] | null | undefined) {
   if (Array.isArray(value)) return value[0];

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
-import { PageIntro, ProductCard } from "@/components/catalogue-ui";
+import { CategoryCard, PageIntro, ProductCard } from "@/components/catalogue-ui";
 import {
   Pagination,
   PaginationContent,
@@ -10,7 +10,12 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { getCategory, products } from "@/lib/catalogue";
+import {
+  getCategory,
+  getCategoryChildren,
+  getCategoryProductSlugs,
+  products,
+} from "@/lib/catalogue";
 
 const PRODUCTS_PER_PAGE = 20;
 
@@ -51,7 +56,9 @@ function CategoryPage() {
   const category = Route.useLoaderData();
   const { page: requestedPage } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const matches = products.filter((product) => product.category === category.slug);
+  const children = getCategoryChildren(category.slug);
+  const categorySlugs = getCategoryProductSlugs(category.slug);
+  const matches = products.filter((product) => categorySlugs.includes(product.category));
   const totalPages = Math.max(1, Math.ceil(matches.length / PRODUCTS_PER_PAGE));
   const page = Math.min(requestedPage, totalPages);
   const visibleProducts = matches.slice((page - 1) * PRODUCTS_PER_PAGE, page * PRODUCTS_PER_PAGE);
@@ -81,6 +88,16 @@ function CategoryPage() {
             <ChevronRight className="size-4" />
             <span>{category.name}</span>
           </nav>
+          {children.length > 0 && (
+            <>
+              <h2 className="mb-5 text-2xl font-bold text-primary">Shop by category</h2>
+              <div className="mb-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+                {children.map((child) => (
+                  <CategoryCard key={child.slug} category={child} />
+                ))}
+              </div>
+            </>
+          )}
           {matches.length ? (
             <>
               <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">

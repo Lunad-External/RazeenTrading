@@ -93,9 +93,11 @@ function HomePage() {
             copy="Move quickly from broad requirements to the right product category."
           />
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
-            {categories.map((category) => (
-              <CategoryCard key={category.slug} category={category} />
-            ))}
+            {categories
+              .filter((category) => !category.parent)
+              .map((category) => (
+                <CategoryCard key={category.slug} category={category} />
+              ))}
           </div>
           <Button asChild variant="outline" className="mt-8">
             <Link to="/products" search={{ q: "", category: "all", page: 1 }}>

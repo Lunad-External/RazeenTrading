@@ -35,6 +35,7 @@ const contactDetails = [
   },
   { icon: Mail, label: "Email", value: "rbmsale@gmail.com", href: "mailto:rbmsale@gmail.com" },
   { icon: MapPin, label: "Address", value: "Umm Ramool, Rashidiya, Dubai, UAE" },
+  { icon: MapPin, label: "Second branch", value: "Al Qusais Industrial Area 4, Dubai" },
   { icon: MapPin, label: "PO Box", value: "76806" },
   { icon: Clock, label: "Working hours", value: "Please contact us for availability" },
 ];

@@ -5,14 +5,35 @@ import { products } from "@/lib/catalogue";
 const brands = Array.from(
   new Set(
     products.flatMap((product) => {
-      const supplied = product.attributes["Brands Supplied"];
-      const suppliedBrands = Array.isArray(supplied) ? supplied : supplied ? [supplied] : [];
-      return [...suppliedBrands, product.brand, product.manufacturer].filter(
-        (value): value is string => Boolean(value),
+      return [product.brand, product.manufacturer].filter((value): value is string =>
+        Boolean(value),
       );
     }),
   ),
 ).sort();
+
+const brandLogos: Record<string, string> = {
+  AGSI: "/brands/agsi.png",
+  Ariston: "/brands/ariston.png",
+  "East Steel": "/brands/east-steel.png",
+  Ferco: "/brands/ferco.png",
+  Goldenplex: "/brands/goldenplex.png",
+  "Gulf Steel": "/brands/gulf-steel.jpeg",
+  Hardcore: "/brands/hardcore.png",
+  Jaquar: "/brands/jaquar.jpeg",
+  "Jindal Steel": "/brands/jindal-steel.jpeg",
+  Jotun: "/brands/jotun.jpeg",
+  Makita: "/brands/makita.png",
+  Polybit: "/brands/polybit.png",
+  "Qatar Steel": "/brands/qatar-steel.png",
+  "RR Kabel": "/brands/rr-kabel.svg",
+  "Sharjah Cement": "/brands/sharjah-cement.png",
+  Springplex: "/brands/springplex.png",
+  Springtop: "/brands/springtop.png",
+  Universal: "/brands/universal.png",
+  "Viva Max Silver": "/brands/viva-max-silver.jpeg",
+};
+
 export const Route = createFileRoute("/brands")({
   head: () => ({
     meta: [
@@ -43,11 +64,30 @@ function BrandsPage() {
       <section className="section-space">
         <div className="site-container grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
           {brands.map((brand) => (
-            <div
-              key={brand}
-              className="grid min-h-40 place-items-center bg-background p-6 text-center text-xl font-extrabold text-primary"
-            >
-              {brand}
+            <div key={brand} className="flex min-h-32 items-center gap-4 bg-background p-5">
+              {brandLogos[brand] ? (
+                <img
+                  src={`${import.meta.env.BASE_URL}${brandLogos[brand].replace(/^\//, "")}`}
+                  alt={`${brand} logo`}
+                  width={96}
+                  height={64}
+                  loading="lazy"
+                  className="h-16 w-20 shrink-0 rounded bg-white object-contain p-1"
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="grid h-16 w-20 shrink-0 place-items-center rounded bg-secondary text-lg font-black tracking-tight text-primary"
+                >
+                  {brand
+                    .split(/\s+/)
+                    .map((word) => word[0])
+                    .join("")
+                    .slice(0, 3)
+                    .toUpperCase()}
+                </span>
+              )}
+              <span className="text-base font-extrabold text-primary sm:text-lg">{brand}</span>
             </div>
           ))}
         </div>

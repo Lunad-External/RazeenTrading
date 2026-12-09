@@ -53,6 +53,40 @@
       "name": "Welding",
       "description": "Welding equipment, consumables and accessories.",
       "image": "/assets/power-tools.jpg"
+    },
+    {
+      "slug": "electricals",
+      "name": "Electricals",
+      "description": "Wires, cables, fans, lighting and switches for residential, commercial and industrial projects.",
+      "image": "/catalogue/iqraa-trading/electrical-cables.jpg"
+    },
+    {
+      "slug": "wire-cables",
+      "name": "Wire & Cables",
+      "description": "Electrical wires and power cables for residential, commercial and industrial installations.",
+      "image": "/catalogue/dani-trading/cables-and-wires.jpg",
+      "parent": "electricals"
+    },
+    {
+      "slug": "fans",
+      "name": "Fans",
+      "description": "Air circulation and ventilation solutions for homes, workplaces and utility areas.",
+      "image": "/catalogue/iqraa-trading/ceiling-fans.jpg",
+      "parent": "electricals"
+    },
+    {
+      "slug": "lighting",
+      "name": "Lighting",
+      "description": "Efficient indoor and outdoor lighting for buildings, offices and industrial sites.",
+      "image": "/catalogue/iqraa-trading/60-x-60-led-panel-lights.jpg",
+      "parent": "electricals"
+    },
+    {
+      "slug": "switches",
+      "name": "Switches",
+      "description": "Switching solutions for residential and commercial lighting circuits.",
+      "image": "/catalogue/iqraa-trading/switches-and-sockets.jpg",
+      "parent": "electricals"
     }
   ],
   "products": [
@@ -16053,6 +16087,258 @@
         "Standard": "BS EN 817",
         "Material": "Brass",
         "Finish": "Chrome"
+      }
+    },
+    {
+      "id": "rr-kabel--rr-kabel-pvc-insulated-copper-electrical-wires",
+      "slug": "rr-kabel-pvc-insulated-copper-electrical-wires",
+      "name": "PVC Insulated Copper Electrical Wires",
+      "category": "wire-cables",
+      "source": {
+        "vendor": "RR Kabel",
+        "vendorSlug": "rr-kabel",
+        "row": 1,
+        "workbook": "https://www.rrkabel.com/"
+      },
+      "brand": "RR Kabel",
+      "manufacturer": null,
+      "description": "Suitable for residential, commercial and industrial electrical installations, providing reliable connections for general wiring applications.",
+      "images": [
+        "/catalogue/iqraa-trading/electrical-cables.jpg"
+      ],
+      "attributes": {
+        "Subcategory": "Wire & Cables"
+      }
+    },
+    {
+      "id": "rr-kabel--rr-kabel-xlpe-armoured-power-cables",
+      "slug": "rr-kabel-xlpe-armoured-power-cables",
+      "name": "XLPE Armoured Power Cables",
+      "category": "wire-cables",
+      "source": {
+        "vendor": "RR Kabel",
+        "vendorSlug": "rr-kabel",
+        "row": 2,
+        "workbook": "https://www.rrkabel.com/"
+      },
+      "brand": "RR Kabel",
+      "manufacturer": null,
+      "description": "Designed for power distribution in commercial and industrial projects, offering cable protection for demanding installations.",
+      "images": [
+        "/catalogue/dani-trading/cables-and-wires.jpg"
+      ],
+      "attributes": {
+        "Subcategory": "Wire & Cables"
+      }
+    },
+    {
+      "id": "rr-kabel--rr-kabel-flexible-electrical-cables",
+      "slug": "rr-kabel-flexible-electrical-cables",
+      "name": "Flexible Electrical Cables",
+      "category": "wire-cables",
+      "source": {
+        "vendor": "RR Kabel",
+        "vendorSlug": "rr-kabel",
+        "row": 3,
+        "workbook": "https://www.rrkabel.com/"
+      },
+      "brand": "RR Kabel",
+      "manufacturer": null,
+      "description": "Used for electrical connections in equipment, appliances and various installations, offering flexibility for convenient cable routing.",
+      "images": [
+        "/catalogue/iqraa-trading/electrical-cables.jpg"
+      ],
+      "attributes": {
+        "Subcategory": "Wire & Cables"
+      }
+    },
+    {
+      "id": "rr-kabel--rr-kabel-ceiling-fans",
+      "slug": "rr-kabel-ceiling-fans",
+      "name": "Ceiling Fans",
+      "category": "fans",
+      "source": {
+        "vendor": "RR Kabel",
+        "vendorSlug": "rr-kabel",
+        "row": 4,
+        "workbook": "https://www.rrkabel.com/"
+      },
+      "brand": "RR Kabel",
+      "manufacturer": null,
+      "description": "Designed to provide comfortable air circulation in residential, commercial and office spaces.",
+      "images": [
+        "/catalogue/iqraa-trading/ceiling-fans.jpg"
+      ],
+      "attributes": {
+        "Subcategory": "Fans"
+      }
+    },
+    {
+      "id": "rr-kabel--rr-kabel-exhaust-fans",
+      "slug": "rr-kabel-exhaust-fans",
+      "name": "Exhaust Fans",
+      "category": "fans",
+      "source": {
+        "vendor": "RR Kabel",
+        "vendorSlug": "rr-kabel",
+        "row": 5,
+        "workbook": "https://www.rrkabel.com/"
+      },
+      "brand": "RR Kabel",
+      "manufacturer": null,
+      "description": "Suitable for bathrooms, kitchens and utility areas to remove stale air, moisture and unwanted odours.",
+      "images": [
+        "/catalogue/dani-trading/ventilation-and-exhaust-fans.jpg"
+      ],
+      "attributes": {
+        "Subcategory": "Fans"
+      }
+    },
+    {
+      "id": "rr-kabel--rr-kabel-wall-mounted-fans",
+      "slug": "rr-kabel-wall-mounted-fans",
+      "name": "Wall-Mounted Fans",
+      "category": "fans",
+      "source": {
+        "vendor": "RR Kabel",
+        "vendorSlug": "rr-kabel",
+        "row": 6,
+        "workbook": "https://www.rrkabel.com/"
+      },
+      "brand": "RR Kabel",
+      "manufacturer": null,
+      "description": "Ideal for workshops and commercial spaces, providing effective air circulation while saving floor space.",
+      "images": [
+        "/catalogue/iqraa-trading/ceiling-fans.jpg"
+      ],
+      "attributes": {
+        "Subcategory": "Fans"
+      }
+    },
+    {
+      "id": "rr-kabel--rr-kabel-led-panel-lights",
+      "slug": "rr-kabel-led-panel-lights",
+      "name": "LED Panel Lights",
+      "category": "lighting",
+      "source": {
+        "vendor": "RR Kabel",
+        "vendorSlug": "rr-kabel",
+        "row": 7,
+        "workbook": "https://www.rrkabel.com/"
+      },
+      "brand": "RR Kabel",
+      "manufacturer": null,
+      "description": "Suitable for offices, commercial buildings and residential interiors, providing uniform ceiling illumination.",
+      "images": [
+        "/catalogue/iqraa-trading/60-x-60-led-panel-lights.jpg"
+      ],
+      "attributes": {
+        "Subcategory": "Lighting"
+      }
+    },
+    {
+      "id": "rr-kabel--rr-kabel-led-downlights",
+      "slug": "rr-kabel-led-downlights",
+      "name": "LED Downlights",
+      "category": "lighting",
+      "source": {
+        "vendor": "RR Kabel",
+        "vendorSlug": "rr-kabel",
+        "row": 8,
+        "workbook": "https://www.rrkabel.com/"
+      },
+      "brand": "RR Kabel",
+      "manufacturer": null,
+      "description": "Ideal for homes, offices, corridors and retail spaces, offering focused and efficient lighting.",
+      "images": [
+        "/catalogue/iqraa-trading/ceiling-lights.jpg"
+      ],
+      "attributes": {
+        "Subcategory": "Lighting"
+      }
+    },
+    {
+      "id": "rr-kabel--rr-kabel-led-floodlights",
+      "slug": "rr-kabel-led-floodlights",
+      "name": "LED Floodlights",
+      "category": "lighting",
+      "source": {
+        "vendor": "RR Kabel",
+        "vendorSlug": "rr-kabel",
+        "row": 9,
+        "workbook": "https://www.rrkabel.com/"
+      },
+      "brand": "RR Kabel",
+      "manufacturer": null,
+      "description": "Designed for outdoor and industrial lighting applications, including parking areas, warehouses and building exteriors.",
+      "images": [
+        "/catalogue/iqraa-trading/flood-lights.jpg"
+      ],
+      "attributes": {
+        "Subcategory": "Lighting"
+      }
+    },
+    {
+      "id": "rr-kabel--rr-kabel-1-gang-1-way-switches",
+      "slug": "rr-kabel-1-gang-1-way-switches",
+      "name": "1-Gang 1-Way Switches",
+      "category": "switches",
+      "source": {
+        "vendor": "RR Kabel",
+        "vendorSlug": "rr-kabel",
+        "row": 10,
+        "workbook": "https://www.rrkabel.com/"
+      },
+      "brand": "RR Kabel",
+      "manufacturer": null,
+      "description": "Used in residential and commercial electrical installations to control lighting from a single location.",
+      "images": [
+        "/catalogue/iqraa-trading/switches-and-sockets.jpg"
+      ],
+      "attributes": {
+        "Subcategory": "Switches"
+      }
+    },
+    {
+      "id": "rr-kabel--rr-kabel-2-gang-2-way-switches",
+      "slug": "rr-kabel-2-gang-2-way-switches",
+      "name": "2-Gang 2-Way Switches",
+      "category": "switches",
+      "source": {
+        "vendor": "RR Kabel",
+        "vendorSlug": "rr-kabel",
+        "row": 11,
+        "workbook": "https://www.rrkabel.com/"
+      },
+      "brand": "RR Kabel",
+      "manufacturer": null,
+      "description": "Suitable for controlling two lighting circuits from different locations, depending on the wiring configuration.",
+      "images": [
+        "/catalogue/dani-trading/electrical-switches-and-socket.jpg"
+      ],
+      "attributes": {
+        "Subcategory": "Switches"
+      }
+    },
+    {
+      "id": "rr-kabel--rr-kabel-intermediate-switches",
+      "slug": "rr-kabel-intermediate-switches",
+      "name": "Intermediate Switches",
+      "category": "switches",
+      "source": {
+        "vendor": "RR Kabel",
+        "vendorSlug": "rr-kabel",
+        "row": 12,
+        "workbook": "https://www.rrkabel.com/"
+      },
+      "brand": "RR Kabel",
+      "manufacturer": null,
+      "description": "Used in lighting circuits where a light needs to be controlled from three or more locations.",
+      "images": [
+        "/catalogue/iqraa-trading/switches-and-sockets.jpg"
+      ],
+      "attributes": {
+        "Subcategory": "Switches"
       }
     }
   ]
